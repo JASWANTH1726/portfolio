@@ -115,12 +115,11 @@ python -m unittest discover -s tests -v
 
 ## Netlify deployment
 
-The existing static portfolio is hosted at <https://charming-stardust-a081e4.netlify.app/>. The repository root contains `index.html`, so no build command is required and the publish directory is the repository root.
+The existing static portfolio is hosted at <https://charming-stardust-a081e4.netlify.app/> and is connected to the repository's `main` branch. The repository root contains `index.html`, so no build command is required and the publish directory is the repository root.
 
-1. In Netlify, open the existing site and check **Site configuration → Build & deploy** to see whether it is connected to this GitHub repository.
-2. If Git-connected, review the deploy branch and publish settings, then push the reviewed changes to that branch to trigger a deploy.
-3. If it is a manual deploy, open the site's **Deploys** page and upload the repository root (the folder containing `index.html`).
-4. Wait for the deploy to finish and verify the site URL, images, resume, and navigation.
+1. Review the changes and ensure no `.env`, local database, or credential files are staged.
+2. Push reviewed changes to `main`; the connected Netlify site will deploy automatically.
+3. Wait for the deploy to finish and verify the site URL, images, resume, and navigation.
 
 Netlify serves the portfolio as static files; it will not execute `run_url_shortener.py`, create short links, or provide a Flask API. Deploy that backend separately to a Python-capable host and configure its environment there.
 
@@ -133,4 +132,4 @@ Netlify serves the portfolio as static files; it will not execute `run_url_short
 
 ## Deployment status
 
-The existing Netlify site is live, but the latest local portfolio changes have not been deployed. Netlify CLI and deployment credentials are not configured in this workspace.
+The portfolio updates were pushed to GitHub `main`, and the automatic Netlify deployment was verified on 2026-11-29. The homepage, stylesheet, script, portrait, certificate, resume PDF, favicon, and project notebook all returned HTTP 200.
