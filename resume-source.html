@@ -7,7 +7,7 @@
     <style>
       @page {
         size: A4;
-        margin: 10mm 12mm;
+        margin: 9mm 11mm;
       }
 
       * {
@@ -18,8 +18,8 @@
         margin: 0;
         color: #202020;
         font-family: Arial, Helvetica, sans-serif;
-        font-size: 8.4pt;
-        line-height: 1.2;
+        font-size: 8.6pt;
+        line-height: 1.18;
       }
 
       a {
@@ -28,7 +28,7 @@
       }
 
       header {
-        padding-bottom: 7pt;
+        padding-bottom: 6pt;
         border-bottom: 1.5pt solid #222;
         text-align: center;
       }
@@ -36,36 +36,36 @@
       h1 {
         margin: 0;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: 21pt;
+        font-size: 20pt;
         line-height: 1.12;
       }
 
       .subtitle {
-        margin: 2pt 0 5pt;
+        margin: 2pt 0 4pt;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: 10pt;
+        font-size: 9.5pt;
       }
 
       .contact {
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        column-gap: 10pt;
+        column-gap: 9pt;
         row-gap: 2pt;
-        font-size: 8pt;
+        font-size: 7.8pt;
       }
 
       section {
-        margin-top: 5pt;
+        margin-top: 4pt;
       }
 
       h2 {
-        margin: 0 0 4pt;
+        margin: 0 0 3pt;
         padding-bottom: 2pt;
         border-bottom: 0.7pt solid #444;
         font-family: Georgia, "Times New Roman", serif;
-        font-size: 11pt;
-        line-height: 1.15;
+        font-size: 10.5pt;
+        line-height: 1.1;
         letter-spacing: 0.03em;
       }
 
@@ -74,11 +74,11 @@
       }
 
       .skills p + p {
-        margin-top: 1pt;
+        margin-top: 0.6pt;
       }
 
       .entry {
-        margin-top: 3pt;
+        margin-top: 2.5pt;
         break-inside: avoid;
       }
 
@@ -90,12 +90,12 @@
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: 8pt;
+        gap: 7pt;
       }
 
       .entry-heading strong,
       .project-title {
-        font-size: 9pt;
+        font-size: 8.9pt;
       }
 
       .date,
@@ -108,16 +108,16 @@
       }
 
       ul {
-        margin: 1pt 0 0;
-        padding-left: 14pt;
+        margin: 0.8pt 0 0;
+        padding-left: 13pt;
       }
 
       li {
-        padding-left: 1pt;
+        padding-left: 0.5pt;
       }
 
       .projects .entry {
-        margin-top: 4pt;
+        margin-top: 3pt;
       }
 
       .project-title {
@@ -126,11 +126,17 @@
 
       .project-meta {
         color: #454545;
-        font-size: 8pt;
+        font-size: 7.8pt;
+        line-height: 1.16;
       }
 
       .projects .project-meta {
         margin-top: 1pt;
+      }
+
+      .projects .entry ul,
+      .experience .entry ul {
+        margin-top: 0.4pt;
       }
 
       .projects .entry-heading {
@@ -140,19 +146,20 @@
       .education .entry {
         display: grid;
         grid-template-columns: 1fr auto;
-        column-gap: 8pt;
+        column-gap: 7pt;
       }
 
       .certifications ul {
         columns: 2;
-        column-gap: 20pt;
+        column-gap: 16pt;
         margin-top: 0;
-        padding-left: 13pt;
+        padding-left: 12pt;
       }
 
       .certifications li {
-        margin: 0 0 2pt;
+        margin: 0 0 1.5pt;
         break-inside: avoid;
+        font-size: 8.1pt;
       }
 
       @media print {
@@ -178,17 +185,19 @@
     <section>
       <h2>PROFESSIONAL SUMMARY</h2>
       <p>
-        Computer Science Engineering (AI &amp; ML) student with experience in backend development, data analytics, and building web applications. Skilled in Python, Java, JavaScript, Node.js, Express.js, React.js, MongoDB, and MySQL. Interested in applying technical skills to practical software and data-focused projects.
+        Computer Science Engineering student specializing in AI and Machine Learning, with internship experience in backend development and data analytics. Built web applications using Python, Flask, React, Node.js, and Express. Interested in applying software and data skills to practical problems.
       </p>
     </section>
 
     <section class="skills">
       <h2>TECHNICAL SKILLS</h2>
-      <p><strong>Languages:</strong> JavaScript, Python, Java, C++, SQL</p>
-      <p><strong>Web:</strong> React.js, HTML5, CSS3, Node.js, Express.js, Flask</p>
+      <p><strong>Programming:</strong> Python, Java, JavaScript, C++, SQL</p>
+      <p><strong>Frontend:</strong> HTML5, CSS3, React, Vite</p>
+      <p><strong>Backend:</strong> Node.js, Express.js, Flask, REST APIs</p>
       <p><strong>Databases:</strong> MongoDB, MySQL, SQLite</p>
-      <p><strong>Tools:</strong> Git, GitHub, Google Colab, VS Code, Jupyter Notebook</p>
-      <p><strong>Concepts:</strong> DSA, OOP, DBMS, Computer Networks, Operating Systems</p>
+      <p><strong>AI/ML &amp; Analytics:</strong> Data preprocessing, exploratory data analysis, data visualization, model training, predictive analytics</p>
+      <p><strong>Tools &amp; Platforms:</strong> Git, GitHub, VS Code, Google Colab, Jupyter Notebook, Vercel, Render, GitHub Pages</p>
+      <p><strong>Core Concepts:</strong> Data structures and algorithms, OOP, DBMS, computer networks, operating systems</p>
     </section>
 
     <section class="experience">
@@ -200,7 +209,7 @@
         </div>
         <p class="organization">Bluestock Fintech</p>
         <ul>
-          <li>Completed a fintech-focused Data Analyst internship, building practical experience in data analysis and interpreting business data.</li>
+          <li>Applied data analysis to interpret business data in a fintech context.</li>
         </ul>
       </article>
       <article class="entry">
@@ -210,8 +219,7 @@
         </div>
         <p class="organization">CodeAlpha</p>
         <ul>
-          <li>Built backend services and REST APIs with Node.js and Express.js.</li>
-          <li>Connected MongoDB to support CRUD operations and server-side application logic.</li>
+          <li>Built backend services and REST APIs with Node.js and Express.js; connected MongoDB for CRUD operations and server-side logic.</li>
         </ul>
       </article>
       <article class="entry">
@@ -221,19 +229,7 @@
         </div>
         <p class="organization">AICTE, Shell India &amp; Edunet Foundation</p>
         <ul>
-          <li>Used Python for data analysis, exploratory data analysis (EDA), and data visualization.</li>
-          <li>Explored AI-driven solutions and data-driven decision-making.</li>
-        </ul>
-      </article>
-      <article class="entry">
-        <div class="entry-heading">
-          <strong>Artificial Intelligence Training</strong>
-          <span class="date">Apr 2024 – May 2024</span>
-        </div>
-        <p class="organization">Acmegrade · Mood Indigo, IIT Bombay</p>
-        <ul>
-          <li>Applied Python, machine learning, and AI concepts to data preprocessing and model training.</li>
-          <li>Explored predictive analytics techniques.</li>
+          <li>Used Python for data analysis, exploratory analysis, and visualization; explored AI-driven solutions and data-informed decisions.</li>
         </ul>
       </article>
     </section>
@@ -243,12 +239,13 @@
       <article class="entry">
         <div class="entry-heading">
           <strong class="project-title">Student Link Manager &amp; URL Shortener</strong>
-          <span class="project-meta">Python · Flask · Flask-SQLAlchemy · SQLite · HTML/Jinja</span>
         </div>
+        <p class="project-meta"><strong>Tools:</strong> Python, Flask, Flask-SQLAlchemy, SQLite, Jinja.</p>
         <ul>
-          <li>Built a Flask web app that shortens URLs with unique six-character codes and redirects users to the original links.</li>
-          <li>Used Flask-SQLAlchemy and SQLite for persistent storage and duplicate-link lookup; rendered the interface with Jinja templates.</li>
+          <li>Built a Flask app that creates unique six-character short URLs, redirects to original links, and looks up duplicate URLs.</li>
+          <li>Stores URL mappings in SQLite through Flask-SQLAlchemy and renders forms and results with Jinja.</li>
         </ul>
+        <p class="project-meta"><a href="https://github.com/JASWANTH1726/CodeAlpha_projectname" target="_blank" rel="noopener noreferrer">GitHub repository</a></p>
       </article>
       <article class="entry">
         <div class="entry-heading">
@@ -256,10 +253,10 @@
         </div>
         <p class="project-meta"><strong>Tools:</strong> React 18, Vite, React Router, Axios, CSS Modules, Node.js, Express.js, MongoDB Atlas, Mongoose, JWT, bcryptjs, NewsAPI, RSS Parser.</p>
         <ul>
-          <li>Built a full-stack news aggregator with personalized multilingual feeds, advanced search, and keyword-based article recommendations.</li>
-          <li>Integrated JWT authentication and multi-source NewsAPI/RSS ingestion; deployed the frontend on Vercel and backend on Render.</li>
+          <li>Built a full-stack aggregator with multilingual feeds, advanced search, and keyword-based article recommendations from NewsAPI and RSS.</li>
+          <li>Added JWT authentication; deployed the frontend on Vercel and backend on Render.</li>
         </ul>
-        <p class="project-meta"><a href="https://github.com/JASWANTH1726/newshub">GitHub repository</a> · <a href="https://newshub-django.vercel.app">Live demo</a></p>
+        <p class="project-meta"><a href="https://github.com/JASWANTH1726/newshub" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://newshub-django.vercel.app" target="_blank" rel="noopener noreferrer">Live demo</a></p>
       </article>
       <article class="entry">
         <div class="entry-heading">
@@ -267,10 +264,21 @@
         </div>
         <p class="project-meta"><strong>Tools:</strong> HTML, CSS, JavaScript, browser localStorage, JSON, GitHub Pages.</p>
         <ul>
-          <li>Built a browser-based app to manage vehicles, maintenance history, and fuel records, with filtering by vehicle.</li>
-          <li>Added JSON import/export for data backup and transfer; records persist locally in the browser.</li>
+          <li>Built browser-based vehicle, maintenance, and fuel records with vehicle-based filtering and localStorage persistence.</li>
+          <li>Added JSON import and export for data backup and transfer.</li>
         </ul>
-        <p class="project-meta"><a href="https://github.com/JASWANTH1726/vehicle-management-system">GitHub repository</a> · <a href="https://jaswanth1726.github.io/vehicle-management-system/">Live demo</a></p>
+        <p class="project-meta"><a href="https://github.com/JASWANTH1726/vehicle-management-system" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://jaswanth1726.github.io/vehicle-management-system/" target="_blank" rel="noopener noreferrer">Live demo</a></p>
+      </article>
+      <article class="entry">
+        <div class="entry-heading">
+          <strong class="project-title">Skribbl Clone</strong>
+        </div>
+        <p class="project-meta"><strong>Tools:</strong> React, TypeScript, Vite, Tailwind CSS, Node.js, Express, Socket.IO, HTML Canvas.</p>
+        <ul>
+          <li>Implemented multiplayer drawing-and-guessing rooms with configurable rounds, timed turns, and word hints.</li>
+          <li>Socket.IO synchronizes canvas drawing and game state, including timers and scoring.</li>
+        </ul>
+        <p class="project-meta"><a href="https://github.com/JASWANTH1726/skribbl-clone" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://skribbl-clone-1c9b.onrender.com" target="_blank" rel="noopener noreferrer">Live demo</a></p>
       </article>
     </section>
 
@@ -296,10 +304,10 @@
     <section class="certifications">
       <h2>CERTIFICATIONS</h2>
       <ul>
-        <li>Data Analyst Internship – Bluestock Fintech (Jul–Sep 2026)</li>
+        <li>Data Analyst Internship Certificate – Bluestock Fintech (24 Jul–24 Sep 2026)</li>
         <li>Big Data for Beginner – 3C Learning Path (IBM)</li>
         <li>Java Training – IIT Bombay Spoken Tutorial</li>
-        <li>Artificial Intelligence Training – Acmegrade, Mood Indigo IIT Bombay</li>
+        <li>Artificial Intelligence Training – Acmegrade, Mood Indigo IIT Bombay (Apr–May 2024)</li>
         <li>Artificial Intelligence &amp; Data Analytics Internship – AICTE, Shell India, Edunet Foundation</li>
         <li>Backend Development Internship Completion – CodeAlpha</li>
         <li>Backend Development Participation – CodeAlpha</li>
