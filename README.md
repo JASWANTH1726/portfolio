@@ -21,7 +21,6 @@ A responsive personal portfolio for Buddha Jaswanth Jai, a Computer Science Engi
 ├── assets/
 │   ├── favicon.svg              # BJJ monogram favicon
 │   ├── profile.jpg              # Portfolio portrait
-│   ├── BFDA103575.jpg           # Bluestock certificate preview
 │   ├── resume.pdf               # Downloadable one-page resume
 │   └── CodeAlpha_project        # Student Link Manager notebook
 ├── run_url_shortener.py         # Separate Flask backend
@@ -69,7 +68,6 @@ A real-time multiplayer drawing and guessing game with rooms, timed rounds, hint
 ## Resume and certificates
 
 - `assets/resume.pdf` is the portfolio download and preview file; `resume-source.html` is its editable source.
-- The Bluestock certificate preview is `assets/BFDA103575.jpg`.
 - Other certifications are listed in the portfolio's Certifications section; no verification links are fabricated.
 
 ## Preview locally
