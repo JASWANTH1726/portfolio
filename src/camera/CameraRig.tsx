@@ -8,24 +8,24 @@ import { getCameraPresetForState } from '@/camera/cameraPresets';
 import { CITY_DISTRICTS } from '@/data/districts';
 import { useCityStore } from '@/store/useCityStore';
 
-const FOLLOW_OFFSET = new Vector3(0, 9, 14);
-const COMPACT_FOLLOW_OFFSET = new Vector3(0, 11, 17);
-const LOOK_HEIGHT = new Vector3(0, 1.4, 0);
 const INTERIOR_PRESET = {
   position: [10, 7, 18] as const,
   target: [0, 2.5, -1] as const,
 };
 
-const _camGoal = new Vector3();
-const _lookGoal = new Vector3();
+const MOBILE_CITY_OVERVIEW_WIDTH = 72;
+const MOBILE_CITY_OVERVIEW_ELEVATION = (50 * Math.PI) / 180;
 const _playerPos = new Vector3();
+const _followDelta = new Vector3();
 
 type CameraMode = 'overview' | 'follow' | 'focus' | 'cinematic' | 'entry' | 'interior';
 
 export function CameraRig() {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
+  const previousFollowPlayer = useRef(new Vector3());
   const { camera, size } = useThree();
   const isCompact = size.width < 1024;
+  const aspectRatio = Math.max(size.width / Math.max(size.height, 1), 0.35);
 
   const phase = useCityStore((state) => state.phase);
   const activeDistrictId = useCityStore((state) => state.activeDistrictId);
@@ -80,6 +80,10 @@ export function CameraRig() {
       modeChanged ||
       (districtChanged && ['focus', 'cinematic', 'entry'].includes(cameraMode))
     ) {
+      if (modeChanged && cameraMode === 'follow') {
+        previousFollowPlayer.current.set(...playerPosition);
+      }
+
       previousMode.current = cameraMode;
       previousDistrict.current = focusedDistrictId;
 
@@ -94,6 +98,13 @@ export function CameraRig() {
             : cameraMode === 'cinematic' && focusedDistrictId === 'central-plaza'
               ? { position: [10, 14, 18], target: [0, 2, 0] }
               : districtPreset;
+        const isCityOverview =
+          focusedDistrictId === 'central-plaza' &&
+          ['overview', 'focus'].includes(cameraMode);
+        const isCompactCityOverview = isCityOverview && aspectRatio < 0.8;
+        const overviewScale = isCityOverview && !isCompactCityOverview
+          ? Math.max(1.25, 1.2 / aspectRatio)
+          : 1;
         const focusScale =
           cameraMode === 'cinematic'
             ? focusedDistrictId === 'central-plaza'
@@ -110,11 +121,22 @@ export function CameraRig() {
               ? 1.1
               : 1.35;
         const target = new Vector3(...preset.target);
-        const position = new Vector3(
-          target.x + (preset.position[0] - target.x) * focusScale,
-          target.y + (preset.position[1] - target.y) * focusScale,
-          target.z + (preset.position[2] - target.z) * focusScale
-        );
+        const overviewDistance = isCompactCityOverview
+          ? (MOBILE_CITY_OVERVIEW_WIDTH /
+              (2 * Math.tan(((isCompact ? 42 : 34) * Math.PI) / 360) * aspectRatio)) *
+            1.18
+          : 0;
+        const position = isCompactCityOverview
+          ? new Vector3(
+              target.x,
+              target.y + Math.sin(MOBILE_CITY_OVERVIEW_ELEVATION) * overviewDistance,
+              target.z + Math.cos(MOBILE_CITY_OVERVIEW_ELEVATION) * overviewDistance
+            )
+          : new Vector3(
+              target.x + (preset.position[0] - target.x) * focusScale * overviewScale,
+              target.y + (preset.position[1] - target.y) * focusScale * overviewScale,
+              target.z + (preset.position[2] - target.z) * focusScale * overviewScale
+            );
         const controls = controlsRef.current;
 
         gsap.killTweensOf(camera.position);
@@ -147,17 +169,16 @@ export function CameraRig() {
       }
     }
 
-    if (cameraMode === 'follow' && !isPaused) {
+    const controls = controlsRef.current;
+    if (cameraMode === 'follow' && !isPaused && controls) {
       _playerPos.set(playerPosition[0], playerPosition[1], playerPosition[2]);
-      _camGoal.copy(_playerPos).add(isCompact ? COMPACT_FOLLOW_OFFSET : FOLLOW_OFFSET);
-      _lookGoal.copy(_playerPos).add(LOOK_HEIGHT);
-
-      const followAlpha = 1 - Math.exp(-4.5 * delta);
-      camera.position.lerp(_camGoal, followAlpha);
-
-      const controls = controlsRef.current;
-      if (controls) {
-        controls.target.lerp(_lookGoal, followAlpha);
+      const previousPlayer = previousFollowPlayer.current;
+      _followDelta.subVectors(_playerPos, previousPlayer);
+      _followDelta.multiplyScalar(1 - Math.exp(-4.5 * delta));
+      if (_followDelta.lengthSq() > 0.000001) {
+        camera.position.add(_followDelta);
+        controls.target.add(_followDelta);
+        previousPlayer.add(_followDelta);
         controls.update();
       }
     }
@@ -172,13 +193,13 @@ export function CameraRig() {
       makeDefault
       enableDamping
       dampingFactor={0.06}
-      enablePan={false}
+      enablePan={canOrbit}
       enableRotate={canOrbit}
       enableZoom={canOrbit}
       autoRotate={!isExploring && !isPaused}
       autoRotateSpeed={0.28}
       minDistance={8}
-      maxDistance={isExploring ? 36 : 120}
+      maxDistance={300}
       minPolarAngle={0.3}
       maxPolarAngle={Math.PI / 2 - 0.08}
     />

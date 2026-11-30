@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { Html } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Group, MathUtils, Mesh } from 'three';
 import { useInteractiveDistrict } from '@/interactions/useInteraction';
 import type { CityDistrict } from '@/types/portfolio';
@@ -28,6 +28,7 @@ export function DistrictTrigger({
   const entryPendingDistrictId = useCityStore((state) => state.entryPendingDistrictId);
   const worldLocation = useCityStore((state) => state.worldLocation);
   const reducedMotion = useCityStore((state) => state.reducedMotion);
+  const isCompact = useThree((state) => state.size.width < 640);
   const visualsRef = useRef<Group>(null);
   const leftDoorRef = useRef<Group>(null);
   const rightDoorRef = useRef<Group>(null);
@@ -144,7 +145,8 @@ export function DistrictTrigger({
         position={[0, labelHeight, 0]}
         center
         style={{
-          display: worldLocation === 'city' ? 'block' : 'none',
+          display:
+            worldLocation === 'city' && (!isCompact || highlighted) ? 'block' : 'none',
           pointerEvents: 'none',
         }}
       >

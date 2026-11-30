@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Html } from '@react-three/drei';
+import { useThree } from '@react-three/fiber';
 import { useMemo } from 'react';
 import { getCityTextures } from '@/world/city/cityTextures';
 import { PORTFOLIO_DATA } from '@/data/portfolio';
@@ -156,6 +157,7 @@ function ProjectPavilion({
 }: ProjectPavilionProps) {
   const hoveredObjectId = useCityStore((state) => state.hoveredObjectId);
   const worldLocation = useCityStore((state) => state.worldLocation);
+  const isCompact = useThree((state) => state.size.width < 640);
   const setHoveredObject = useCityStore((state) => state.setHoveredObject);
   const showObjectNotice = useCityStore((state) => state.showObjectNotice);
   const objectId = `project-${project.id}`;
@@ -190,7 +192,11 @@ function ProjectPavilion({
         position={[0, labelHeight, 0]}
         center
         style={{
-          display: worldLocation === 'city' ? 'block' : 'none',
+          display:
+            worldLocation === 'city' &&
+            (!isCompact || hoveredObjectId === objectId)
+              ? 'block'
+              : 'none',
           pointerEvents: 'none',
         }}
       >

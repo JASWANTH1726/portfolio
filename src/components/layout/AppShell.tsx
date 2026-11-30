@@ -44,7 +44,11 @@ export function AppShell() {
       {/* Active District Telemetry Card */}
       <div className="pointer-events-none flex flex-1 items-end justify-between px-4 pb-3 sm:px-6">
         {worldLocation === 'city' && !isDrawerOpen && (
-          <GlassPanel className="pointer-events-auto max-w-xs border-white/12 bg-[#0a0e17]/78 p-3.5">
+          <GlassPanel
+            className={`pointer-events-auto max-w-xs border-white/12 bg-[#0a0e17]/78 p-3.5 ${
+              activeDistrictId === 'central-plaza' ? 'max-sm:hidden' : ''
+            }`}
+          >
             <div className="flex items-center justify-between gap-2">
               <Badge tone="accent">
                 Sector {currentDistrict.code}
@@ -139,10 +143,10 @@ export function AppShell() {
 
       {/* Bottom District Dock & Footer */}
       <footer className="pointer-events-auto border-t border-white/10 bg-[#080b12]/80 px-4 py-2.5 backdrop-blur-xl sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 sm:justify-between">
           <div
             aria-label="City districts"
-            className="flex flex-wrap items-center gap-1.5"
+            className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto overscroll-x-contain sm:flex-wrap sm:overflow-visible"
           >
             {districts.map((district) => {
               const selected = district.id === activeDistrictId;
@@ -163,7 +167,7 @@ export function AppShell() {
             })}
           </div>
 
-          <p className="shrink-0 font-mono text-[10px] text-white/50">
+          <p className="hidden shrink-0 font-mono text-[10px] text-white/50 sm:block">
             © {new Date().getFullYear()} {profile.fullName}
           </p>
         </div>

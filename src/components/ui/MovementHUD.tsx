@@ -31,6 +31,7 @@ export function MovementHUD() {
           <div><span className="text-slate-100">F</span> · Wave</div>
           <div className="hidden sm:block"><span className="text-slate-100">M / P</span> · Map / Pause</div>
           <div className="hidden sm:block">Drag · Rotate camera</div>
+          <div className="hidden sm:block">Right-drag · Pan · Scroll · Zoom</div>
         </div>
       </div>
 

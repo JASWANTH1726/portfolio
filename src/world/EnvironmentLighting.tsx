@@ -15,7 +15,7 @@ export function EnvironmentLighting({
   return (
     <>
       <color attach="background" args={['#060911']} />
-      <fogExp2 attach="fog" args={['#060911', 0.009]} />
+      <fogExp2 attach="fog" args={['#060911', 0.004]} />
 
       {/* Balanced ambient & hemisphere sky bounce */}
       <ambientLight intensity={0.42} color="#cbd5e1" />

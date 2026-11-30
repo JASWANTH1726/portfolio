@@ -162,7 +162,7 @@ export const useCityStore = create<CityState>()(
           insideDistrictId: null,
           entryPendingDistrictId: null,
           transitionStatus: 'idle',
-          cameraView: 'follow',
+          cameraView: 'focus',
           isDrawerOpen: false,
           activePanel: null,
           isMapOpen: false,

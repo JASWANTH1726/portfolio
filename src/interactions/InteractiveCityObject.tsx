@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Group, MathUtils, Mesh } from 'three';
 import type { PortfolioSectionId } from '@/types/portfolio';
 import { useCityStore } from '@/store/useCityStore';
@@ -33,6 +33,7 @@ export function InteractiveCityObject({
   const isCollected = useCityStore((state) => state.collectedItemIds.includes(id));
   const worldLocation = useCityStore((state) => state.worldLocation);
   const reducedMotion = useCityStore((state) => state.reducedMotion);
+  const isCompact = useThree((state) => state.size.width < 640);
   const setHoveredObject = useCityStore((state) => state.setHoveredObject);
   const collectTechnologyItem = useCityStore((state) => state.collectTechnologyItem);
   const showObjectNotice = useCityStore((state) => state.showObjectNotice);
@@ -113,7 +114,10 @@ export function InteractiveCityObject({
         <Html
           position={[0, 1.92, 0]}
           center
-          style={{ display: worldLocation === 'city' ? 'block' : 'none', pointerEvents: 'none' }}
+          style={{
+            display: worldLocation === 'city' && (!isCompact || isHovered) ? 'block' : 'none',
+            pointerEvents: 'none',
+          }}
         >
           <span className="whitespace-nowrap rounded-full border border-white/20 bg-[#090d16]/85 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-white/85">
             {isHovered ? 'Tap to open' : title}
@@ -148,7 +152,10 @@ export function InteractiveCityObject({
       <Html
         position={[0, 0.92, 0]}
         center
-        style={{ display: worldLocation === 'city' ? 'block' : 'none', pointerEvents: 'none' }}
+        style={{
+          display: worldLocation === 'city' && (!isCompact || isHovered) ? 'block' : 'none',
+          pointerEvents: 'none',
+        }}
       >
         <span className="whitespace-nowrap rounded-full border border-white/20 bg-[#090d16]/85 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-white/85">
           {isHovered ? 'Collect · +25' : 'Tech artifact'}
