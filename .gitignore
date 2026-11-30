@@ -1,3 +1,4 @@
+# Python / Flask backend
 .env
 .env.*
 !.env.example
@@ -10,3 +11,16 @@ __pycache__/
 *.sqlite
 *.sqlite3
 *.log
+
+# Frontend / Vite
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Blender autosave backups
+*.blend1
+
+# Personal character references and Blender source with packed reference images
+/public/models/character/references/
+/models/character-source/jaswanth.blend

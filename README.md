@@ -4,24 +4,35 @@ A responsive personal portfolio for Buddha Jaswanth Jai, a Computer Science Engi
 
 ## Technology
 
-- Portfolio: semantic HTML, responsive CSS, and vanilla JavaScript
-- Typography: Bebas Neue and Inter, with a decorative loader font
+- Frontend: React, TypeScript, Vite, Three.js, React Three Fiber, Drei, GSAP, and Zustand
 - Student Link Manager backend: Python 3.10+, Flask, Flask-SQLAlchemy, and SQLite
-- Hosting: static portfolio on Netlify; Flask backend requires a separate Python-capable host
+- Hosting: static frontend on Netlify; Flask backend requires a separate Python-capable host
 - Current portfolio URL: <https://charming-stardust-a081e4.netlify.app/>
 
 ## Project structure
 
 ```text
 .
-├── index.html                   # Portfolio content and metadata
-├── styles.css                   # Responsive design, themes, and motion
-├── script.js                    # Navigation, scroll reveals, and footer year
+├── index.html                   # Vite entry point and site metadata
+├── src/
+│   ├── App.tsx                  # React application
+│   ├── components/              # Accessible portfolio UI
+│   ├── world/                   # Three.js city and environment
+│   ├── player/                  # Character, movement, and rig
+│   ├── camera/                  # Camera presets and transitions
+│   ├── interactions/            # Districts, map, and game interactions
+│   └── data/                    # Existing portfolio content
+├── public/
+│   └── models/character/        # Runtime GLB and reference images
+├── models/character-source/     # Blender source model (not published by Vite)
+├── scripts/build_character.py   # Character export helper
+├── netlify.toml                 # Vite build and publish settings
+├── package.json                 # Frontend dependencies and scripts
 ├── resume-source.html           # Editable resume source
 ├── assets/
-│   ├── favicon.svg              # BJJ monogram favicon
-│   ├── profile.jpg              # Portfolio portrait
-│   ├── resume.pdf               # Downloadable one-page resume
+│   ├── favicon.svg
+│   ├── profile.jpg
+│   ├── resume.pdf
 │   └── CodeAlpha_project        # Student Link Manager notebook
 ├── run_url_shortener.py         # Separate Flask backend
 ├── requirements.txt             # Backend and notebook dependencies
@@ -30,6 +41,8 @@ A responsive personal portfolio for Buddha Jaswanth Jai, a Computer Science Engi
 └── tests/
     └── test_url_shortener.py    # Focused backend tests
 ```
+
+**Privacy:** files under `public/` are copied into `dist/` and are publicly downloadable after deployment. The character reference photographs currently under `public/models/character/references/` will therefore be public; move them outside `public/` before deployment if they should remain private.
 
 ## Projects
 
@@ -72,13 +85,21 @@ A real-time multiplayer drawing and guessing game with rooms, timed rounds, hint
 
 ## Preview locally
 
-From the repository root, start a simple static server:
+From the repository root:
 
-```powershell
-py -m http.server 8000 --bind 127.0.0.1
+```sh
+npm ci
+npm run dev
 ```
 
-Open `http://127.0.0.1:8000/` in a browser. Alternatively, open `index.html` directly. The page uses relative paths for its CSS, JavaScript, favicon, resume, and images.
+For a production build and local production preview:
+
+```sh
+npm run build
+npm run preview
+```
+
+The static frontend is rooted at `/`; it does not currently use client-side URL routes.
 
 ## Student Link Manager local setup
 
@@ -113,11 +134,14 @@ python -m unittest discover -s tests -v
 
 ## Netlify deployment
 
-The existing static portfolio is hosted at <https://charming-stardust-a081e4.netlify.app/> and is connected to the repository's `main` branch. The repository root contains `index.html`, so no build command is required and the publish directory is the repository root.
+The new frontend deployment settings in `netlify.toml` are:
 
-1. Review the changes and ensure no `.env`, local database, or credential files are staged.
-2. Push reviewed changes to `main`; the connected Netlify site will deploy automatically.
-3. Wait for the deploy to finish and verify the site URL, images, resume, and navigation.
+- Build command: `npm run build`
+- Publish directory: `dist`
+
+Keep the existing production site at <https://charming-stardust-a081e4.netlify.app/> available while testing the new frontend. First use a Netlify Deploy Preview or a separate staging site; do not repoint the existing production site or domain until the preview has been verified and production replacement is explicitly approved.
+
+Before switching production, verify the root page, profile image, resume PDF, favicon, character GLB, reference-photo privacy decision, project links, and browser console on the preview URL. The current frontend has no client-side routes, so it does not require an SPA fallback redirect. Its asset URLs use the domain root; deploying under a URL subpath would require changing the Vite base and asset paths.
 
 Netlify serves the portfolio as static files; it will not execute `run_url_shortener.py`, create short links, or provide a Flask API. Deploy that backend separately to a Python-capable host and configure its environment there.
 
@@ -130,4 +154,4 @@ Netlify serves the portfolio as static files; it will not execute `run_url_short
 
 ## Deployment status
 
-The portfolio updates were pushed to GitHub `main`, and the automatic Netlify deployment was verified on 2026-11-29. The homepage, stylesheet, script, portrait, certificate, resume PDF, favicon, and project notebook all returned HTTP 200.
+The existing public site and its current portrait, resume, and favicon were reachable on 2026-11-30. The React/Vite frontend in this working tree has not been deployed; no new public URL is available yet. Keep the existing site live until a separate preview passes verification and a production switch is approved.

@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-marker: "Permanent Marker", cursive;
+}
+
+:root {
+  color-scheme: dark;
+  --city-bg: #080a0f;
+  --city-surface: rgba(13, 17, 26, 0.78);
+  --city-accent: #ff3030;
+  --city-accent-dark: #c91425;
+  --city-cyan: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--city-bg);
+  color: #f7f7f7;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #c91425;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #ff3030;
+  outline-offset: 2px;
+}
+
+.city-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.city-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.city-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.city-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 48, 48, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
