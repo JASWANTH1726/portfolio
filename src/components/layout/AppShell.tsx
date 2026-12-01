@@ -18,13 +18,17 @@ import { useCityStore } from '@/store/useCityStore';
 export function AppShell() {
   const phase = useCityStore((state) => state.phase);
   const activeDistrictId = useCityStore((state) => state.activeDistrictId);
+  const selectedProjectId = useCityStore((state) => state.selectedProjectId);
   const isDrawerOpen = useCityStore((state) => state.isDrawerOpen);
   const selectDistrict = useCityStore((state) => state.selectDistrict);
   const beginDistrictEntry = useCityStore((state) => state.beginDistrictEntry);
+  const navigateToDistrict = useCityStore((state) => state.navigateToDistrict);
   const openPanel = useCityStore((state) => state.openPanel);
   const worldLocation = useCityStore((state) => state.worldLocation);
   const insideDistrictId = useCityStore((state) => state.insideDistrictId);
   const requestReturnToCity = useCityStore((state) => state.requestReturnToCity);
+  const setSelectedProjectId = useCityStore((state) => state.setSelectedProjectId);
+  const transitionStatus = useCityStore((state) => state.transitionStatus);
   const isGuidedTourActive = useCityStore((state) => state.isGuidedTourActive);
   const guidedTourIndex = useCityStore((state) => state.guidedTourIndex);
 
@@ -36,6 +40,9 @@ export function AppShell() {
   const interiorDistrict =
     CITY_DISTRICTS.find((district) => district.id === insideDistrictId) ??
     CITY_DISTRICTS[0];
+  const selectedProject =
+    PORTFOLIO_DATA.projects.find((project) => project.id === selectedProjectId) ??
+    PORTFOLIO_DATA.projects[0];
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between">
@@ -70,10 +77,19 @@ export function AppShell() {
               <Button
                 variant="primary"
                 size="sm"
+                disabled={transitionStatus !== 'idle'}
                 onClick={() => beginDistrictEntry(activeDistrictId)}
               >
                 <Icon name="compass" size={14} />
                 Enter district
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => navigateToDistrict(activeDistrictId)}
+              >
+                <Icon name="compass" size={14} />
+                Go to entrance
               </Button>
               <Button
                 variant="secondary"
@@ -111,7 +127,13 @@ export function AppShell() {
 
       <MovementHUD />
       {worldLocation === 'interior' && (
-        <div className="pointer-events-auto fixed bottom-24 left-4 z-20 w-[min(360px,calc(100vw-2rem))] rounded-2xl border border-white/15 bg-[#090e18]/90 p-4 shadow-xl backdrop-blur-xl">
+        <div
+          className={`pointer-events-auto fixed bottom-24 left-4 z-20 w-[min(360px,calc(100vw-2rem))] rounded-2xl border border-white/15 bg-[#090e18]/90 p-4 shadow-xl backdrop-blur-xl ${
+            insideDistrictId === 'project-district'
+              ? 'max-h-[calc(100vh-12rem)] overflow-y-auto'
+              : ''
+          }`}
+        >
           <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-sky-300">
             Destination interior
           </p>
@@ -133,6 +155,70 @@ export function AppShell() {
               Back to city
             </Button>
           </div>
+          {insideDistrictId === 'project-district' && (
+            <section className="mt-3 border-t border-white/10 pt-3">
+              <nav
+                aria-label="Project showcases"
+                className="grid grid-cols-2 gap-1.5"
+              >
+                {PORTFOLIO_DATA.projects.map((project) => (
+                  <button
+                    key={project.id}
+                    type="button"
+                    aria-pressed={project.id === selectedProject.id}
+                    onClick={() => setSelectedProjectId(project.id)}
+                    className={`truncate rounded border px-2 py-1.5 text-left text-[10px] transition ${
+                      project.id === selectedProject.id
+                        ? 'border-sky-200/50 bg-sky-300/10 text-white'
+                        : 'border-white/10 text-white/65 hover:border-white/25 hover:text-white'
+                    }`}
+                  >
+                    <span className="mr-1 font-mono text-sky-200">
+                      {project.number}
+                    </span>
+                    {project.title}
+                  </button>
+                ))}
+              </nav>
+              <details className="mt-2 border-t border-white/10 pt-2">
+                <summary className="cursor-pointer text-xs font-semibold text-white/85">
+                  Project details · {selectedProject.title}
+                </summary>
+                <p className="mt-2 text-[10px] leading-relaxed text-white/70">
+                  {selectedProject.description}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {selectedProject.techStack.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[8px] text-white/60"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {selectedProject.links.map((link) => (
+                    <a
+                      key={`${selectedProject.id}-${link.label}`}
+                      href={link.url}
+                      target={link.kind === 'download' ? undefined : '_blank'}
+                      rel={link.kind === 'download' ? undefined : 'noopener noreferrer'}
+                      download={link.downloadFilename}
+                      className="font-mono text-[9px] uppercase text-sky-200 underline decoration-sky-200/40 underline-offset-2 hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+                {selectedProject.deploymentNote && (
+                  <p className="mt-2 text-[9px] text-amber-100/70">
+                    {selectedProject.deploymentNote}
+                  </p>
+                )}
+              </details>
+            </section>
+          )}
         </div>
       )}
       <DistrictOverlay />

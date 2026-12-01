@@ -7,6 +7,7 @@ import type {
   Vector3Tuple,
 } from '@/types/portfolio';
 import { CITY_DISTRICTS } from '@/data/districts';
+import { findCityPath, getDistrictEntrancePosition } from '@/player/pathfinding';
 
 export type MovementDirection = 'forward' | 'backward' | 'left' | 'right';
 export type TransitionStatus = 'idle' | 'entering' | 'exiting' | 'revealing';
@@ -25,6 +26,7 @@ interface CityState {
   hoveredDistrictId: DistrictId | null;
   hoveredObjectId: string | null;
   activePanel: PortfolioSectionId | null;
+  selectedProjectId: string;
   isDrawerOpen: boolean;
   isMobileMenuOpen: boolean;
   isMapOpen: boolean;
@@ -48,8 +50,11 @@ interface CityState {
   playerPosition: Vector3Tuple;
   playerRotation: number;
   playerAnimState: 'idle' | 'walk' | 'run' | 'turn' | 'lookAround' | 'interact' | 'wave';
+  controlMode: 'character' | 'free';
+  destinationPath: Vector3Tuple[];
 
   setPhase: (phase: AppPhase) => void;
+  setSelectedProjectId: (projectId: string) => void;
   enterCity: () => void;
   selectDistrict: (districtId: DistrictId, openDossier?: boolean) => void;
   beginDistrictEntry: (districtId: DistrictId) => void;
@@ -80,6 +85,10 @@ interface CityState {
   setTouchMovementState: (movement: Record<MovementDirection, boolean>) => void;
   clearTouchMovement: () => void;
   setCameraView: (view: 'follow' | 'focus') => void;
+  setControlMode: (mode: 'character' | 'free') => void;
+  setDestinationPath: (path: Vector3Tuple[]) => void;
+  clearDestinationPath: () => void;
+  navigateToDistrict: (districtId: DistrictId) => void;
   setPlayerPosition: (position: Vector3Tuple) => void;
   setPlayerRotation: (rotation: number) => void;
   setPlayerAnimState: (
@@ -119,6 +128,7 @@ export const useCityStore = create<CityState>()(
       hoveredDistrictId: null,
       hoveredObjectId: null,
       activePanel: null,
+      selectedProjectId: 'student-link-manager',
       isDrawerOpen: false,
       isMobileMenuOpen: false,
       isMapOpen: false,
@@ -144,6 +154,8 @@ export const useCityStore = create<CityState>()(
       playerPosition: [0, 0, 4.5],
       playerRotation: 0,
       playerAnimState: 'idle',
+      controlMode: 'character',
+      destinationPath: [],
 
       setPhase: (phase) =>
         set({
@@ -153,6 +165,7 @@ export const useCityStore = create<CityState>()(
           isDrawerOpen: false,
           isMobileMenuOpen: false,
         }),
+      setSelectedProjectId: (selectedProjectId) => set({ selectedProjectId }),
 
       enterCity: () =>
         set((state) => ({
@@ -202,6 +215,7 @@ export const useCityStore = create<CityState>()(
             activeDistrictId: districtId,
             entryPendingDistrictId: districtId,
             transitionStatus: 'entering',
+            destinationPath: [],
             cameraView: 'focus',
             isDrawerOpen: false,
             isMapOpen: false,
@@ -228,7 +242,10 @@ export const useCityStore = create<CityState>()(
 
       requestReturnToCity: () =>
         set((state) => {
-          if (state.worldLocation !== 'interior' || state.transitionStatus !== 'idle') {
+          if (
+            state.worldLocation !== 'interior' ||
+            !['idle', 'revealing'].includes(state.transitionStatus)
+          ) {
             return state;
           }
           return {
@@ -373,6 +390,29 @@ export const useCityStore = create<CityState>()(
       clearTouchMovement: () =>
         set({ touchMovement: { ...EMPTY_TOUCH_MOVEMENT } }),
       setCameraView: (cameraView) => set({ cameraView }),
+      setControlMode: (controlMode) =>
+        set({
+          controlMode,
+          cameraView: controlMode === 'character' ? 'follow' : 'focus',
+          destinationPath: [],
+        }),
+      setDestinationPath: (destinationPath) => set({ destinationPath }),
+      clearDestinationPath: () => set({ destinationPath: [] }),
+      navigateToDistrict: (districtId) =>
+        set((state) => ({
+          activeDistrictId: districtId,
+          cameraView: 'focus',
+          controlMode: 'character',
+          destinationPath: findCityPath(
+            state.playerPosition,
+            getDistrictEntrancePosition(districtId)
+          ) ?? [],
+          isMapOpen: false,
+          isGuidedTourActive: false,
+          isDrawerOpen: false,
+          activePanel: null,
+          ...addDiscoveredDistrict(state, districtId),
+        })),
       setPlayerPosition: (playerPosition) => set({ playerPosition }),
       setPlayerRotation: (playerRotation) => set({ playerRotation }),
       setPlayerAnimState: (playerAnimState) => set({ playerAnimState }),

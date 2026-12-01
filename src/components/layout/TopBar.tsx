@@ -20,6 +20,9 @@ export function TopBar() {
   const openPanel = useCityStore((state) => state.openPanel);
   const setPhase = useCityStore((state) => state.setPhase);
   const setMobileMenuOpen = useCityStore((state) => state.setMobileMenuOpen);
+  const controlMode = useCityStore((state) => state.controlMode);
+  const setControlMode = useCityStore((state) => state.setControlMode);
+  const worldLocation = useCityStore((state) => state.worldLocation);
   const isMapOpen = useCityStore((state) => state.isMapOpen);
   const toggleMap = useCityStore((state) => state.toggleMap);
   const isPaused = useCityStore((state) => state.isPaused);
@@ -77,6 +80,22 @@ export function TopBar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {worldLocation === 'city' && (
+            <Button
+              variant={controlMode === 'free' ? 'primary' : 'secondary'}
+              size="sm"
+              aria-label={`Switch to ${controlMode === 'free' ? 'character' : 'free camera'} mode`}
+              aria-pressed={controlMode === 'free'}
+              onClick={() =>
+                setControlMode(controlMode === 'free' ? 'character' : 'free')
+              }
+            >
+              <span className="hidden sm:inline">
+                {controlMode === 'free' ? 'Free Camera' : 'Character'}
+              </span>
+              <span className="sm:hidden">{controlMode === 'free' ? 'Free' : 'Walk'}</span>
+            </Button>
+          )}
           <Button
             variant={isMapOpen ? 'primary' : 'secondary'}
             size="sm"

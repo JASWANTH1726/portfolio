@@ -6,6 +6,8 @@ import { playUiClick } from '@/audio/uiSounds';
 
 export function useInteractiveDistrict(districtId: DistrictId) {
   const beginDistrictEntry = useCityStore((state) => state.beginDistrictEntry);
+  const selectDistrict = useCityStore((state) => state.selectDistrict);
+  const controlMode = useCityStore((state) => state.controlMode);
   const setHoveredDistrict = useCityStore((state) => state.setHoveredDistrict);
   const activeDistrictId = useCityStore((state) => state.activeDistrictId);
   const hoveredDistrictId = useCityStore((state) => state.hoveredDistrictId);
@@ -32,9 +34,21 @@ export function useInteractiveDistrict(districtId: DistrictId) {
     (event: ThreeEvent<MouseEvent>) => {
       event.stopPropagation();
       playUiClick();
-      beginDistrictEntry(districtId);
+      if (controlMode === 'free') {
+        selectDistrict(districtId);
+      } else {
+        beginDistrictEntry(districtId);
+      }
     },
-    [districtId, beginDistrictEntry]
+    [controlMode, districtId, beginDistrictEntry, selectDistrict]
+  );
+
+  const onDoubleClick = useCallback(
+    (event: ThreeEvent<MouseEvent>) => {
+      event.stopPropagation();
+      selectDistrict(districtId);
+    },
+    [districtId, selectDistrict]
   );
 
   return {
@@ -44,6 +58,7 @@ export function useInteractiveDistrict(districtId: DistrictId) {
       onPointerOver,
       onPointerOut,
       onClick,
+      onDoubleClick,
     },
   };
 }

@@ -76,13 +76,16 @@ export function CharacterController() {
   const setPlayerPosition = useCityStore(s => s.setPlayerPosition);
   const setPlayerAnimState = useCityStore(s => s.setPlayerAnimState);
   const setCameraView = useCityStore(s => s.setCameraView);
-  const openPanel    = useCityStore(s => s.openPanel);
+  const beginDistrictEntry = useCityStore(s => s.beginDistrictEntry);
+  const clearDestinationPath = useCityStore(s => s.clearDestinationPath);
   const phase        = useCityStore(s => s.phase);
+  const controlMode = useCityStore(s => s.controlMode);
   const worldLocation = useCityStore(s => s.worldLocation);
   const isPaused     = useCityStore(s => s.isPaused);
   const isDrawerOpen = useCityStore(s => s.isDrawerOpen);
   const touchMovement = useCityStore(s => s.touchMovement);
   const clearTouchMovement = useCityStore(s => s.clearTouchMovement);
+  const destinationPath = useCityStore(s => s.destinationPath);
 
   // runtime state tracked via refs (no re-renders in useFrame)
   const facing       = useRef(0);           // current Y rotation (radians)
@@ -91,6 +94,8 @@ export function CharacterController() {
   const previousTargetFacing = useRef(0);
   const turnTimer    = useRef(0);
   const proximityId  = useRef<string | null>(null);
+  const routeIndex = useRef(0);
+  const activeRoute = useRef(destinationPath);
   const savedPosition = useCityStore.getState().playerPosition;
   const position = useRef(new Vector3(
     savedPosition[0],
@@ -104,7 +109,17 @@ export function CharacterController() {
   const { moveSpeed, runSpeed } = DEFAULT_PLAYER_CONFIG;
 
   useEffect(() => {
-    if (!isPaused && !isDrawerOpen && worldLocation === 'city') return;
+    if (activeRoute.current !== destinationPath) {
+      activeRoute.current = destinationPath;
+      routeIndex.current = 0;
+    }
+
+    if (
+      !isPaused &&
+      !isDrawerOpen &&
+      worldLocation === 'city' &&
+      controlMode === 'character'
+    ) return;
     Object.assign(keys.current, {
       forward: false,
       backward: false,
@@ -115,7 +130,15 @@ export function CharacterController() {
       wave: false,
     });
     clearTouchMovement();
-  }, [clearTouchMovement, isDrawerOpen, isPaused, keys, worldLocation]);
+  }, [
+    clearTouchMovement,
+    controlMode,
+    destinationPath,
+    isDrawerOpen,
+    isPaused,
+    keys,
+    worldLocation,
+  ]);
 
   /* ─── proximity label reactive state ─── */
   const proximityDistrict = useRef<string | null>(null);
@@ -124,6 +147,7 @@ export function CharacterController() {
     if (
       !rootRef.current ||
       phase !== 'exploring' ||
+      controlMode !== 'character' ||
       worldLocation !== 'city' ||
       isPaused ||
       isDrawerOpen
@@ -131,11 +155,43 @@ export function CharacterController() {
     const dt = Math.min(delta, 0.05); // cap delta spike
 
     const k = keys.current;
-    const moveX = Number(k.right || touchMovement.right) - Number(k.left || touchMovement.left);
-    const moveZ = Number(k.backward || touchMovement.backward) - Number(k.forward || touchMovement.forward);
+    const manualX =
+      Number(k.right || touchMovement.right) - Number(k.left || touchMovement.left);
+    const manualZ =
+      Number(k.backward || touchMovement.backward) - Number(k.forward || touchMovement.forward);
+    const isManualMove = manualX !== 0 || manualZ !== 0;
+    if (isManualMove && activeRoute.current.length > 0) {
+      activeRoute.current = [];
+      routeIndex.current = 0;
+      clearDestinationPath();
+    }
+
+    let moveX = manualX;
+    let moveZ = manualZ;
+    if (!isManualMove) {
+      let waypoint = activeRoute.current[routeIndex.current];
+      while (waypoint) {
+        const distance = Math.hypot(
+          waypoint[0] - position.current.x,
+          waypoint[2] - position.current.z
+        );
+        if (distance > 0.24) break;
+        routeIndex.current += 1;
+        waypoint = activeRoute.current[routeIndex.current];
+      }
+
+      if (waypoint) {
+        moveX = waypoint[0] - position.current.x;
+        moveZ = waypoint[2] - position.current.z;
+      } else if (activeRoute.current.length > 0) {
+        activeRoute.current = [];
+        routeIndex.current = 0;
+        clearDestinationPath();
+      }
+    }
     const moveLength = Math.hypot(moveX, moveZ);
     const moving = moveLength > 0;
-    const isRunning = k.run && moving;
+    const isRunning = (k.run || activeRoute.current.length > 0) && moving;
     const speed = isRunning ? runSpeed : moveSpeed;
 
     if (moving) {
@@ -179,9 +235,9 @@ export function CharacterController() {
 
     /* ── E key interaction ── */
     if (k.interact && pid) {
-      const district = CITY_DISTRICTS.find(d => d.id === pid);
+      const district = CITY_DISTRICTS.find((d) => d.id === pid);
       if (district) {
-        openPanel(district.mappedSection);
+        beginDistrictEntry(district.id);
         keys.current.interact = false; // consume
       }
     }

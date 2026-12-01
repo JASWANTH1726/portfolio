@@ -49,10 +49,12 @@ export function SceneManager() {
           }}
         >
           <Suspense fallback={null}>
-            <EnvironmentLighting
-              graphicsQuality={graphicsQuality}
-              reducedMotion={reducedMotion}
-            />
+            {worldLocation === 'city' && (
+              <EnvironmentLighting
+                graphicsQuality={graphicsQuality}
+                reducedMotion={reducedMotion}
+              />
+            )}
             <group visible={worldLocation === 'city'}>
               <CityWorld />
               {phase === 'exploring' && <CharacterController />}

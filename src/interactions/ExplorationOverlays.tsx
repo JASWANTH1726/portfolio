@@ -84,13 +84,20 @@ export function CityMiniMap() {
   const discoveredDistrictIds = useCityStore((state) => state.discoveredDistrictIds);
   const discoveryPoints = useCityStore((state) => state.discoveryPoints);
   const collectedItemIds = useCityStore((state) => state.collectedItemIds);
-  const selectDistrict = useCityStore((state) => state.selectDistrict);
+  const navigateToDistrict = useCityStore((state) => state.navigateToDistrict);
+  const playerPosition = useCityStore((state) => state.playerPosition);
+  const worldLocation = useCityStore((state) => state.worldLocation);
   const startGuidedTour = useCityStore((state) => state.startGuidedTour);
   const stopGuidedTour = useCityStore((state) => state.stopGuidedTour);
   const insideDistrictId = useCityStore((state) => state.insideDistrictId);
   const isGuidedTourActive = useCityStore((state) => state.isGuidedTourActive);
 
-  if (!isMapOpen) return null;
+  if (!isMapOpen || worldLocation !== 'city') return null;
+
+  const playerMapPosition = {
+    left: `${Math.min(96, Math.max(4, 50 + (playerPosition[0] * 32) / 21))}%`,
+    top: `${Math.min(96, Math.max(4, 50 + (playerPosition[2] * 36) / 21))}%`,
+  };
 
   const badges = [
     { title: 'First steps', earned: discoveredDistrictIds.length >= 1 },
@@ -142,7 +149,7 @@ export function CityMiniMap() {
               type="button"
               aria-label={`Navigate to ${district.name}`}
               title={district.name}
-              onClick={() => selectDistrict(district.id)}
+              onClick={() => navigateToDistrict(district.id)}
               className={`absolute grid h-8 w-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border text-[9px] font-bold transition hover:scale-110 ${
                 isActive
                   ? 'border-white bg-[#c91425] text-white shadow-[0_0_16px_rgba(255,48,48,0.7)]'
@@ -156,6 +163,12 @@ export function CityMiniMap() {
             </button>
           );
         })}
+        <span
+          aria-label="Your character location"
+          title="Your location"
+          className="pointer-events-none absolute z-10 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-amber-300 shadow-[0_0_12px_rgba(253,224,71,0.9)]"
+          style={playerMapPosition}
+        />
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-1.5">
@@ -163,7 +176,7 @@ export function CityMiniMap() {
           <button
             key={district.id}
             type="button"
-            onClick={() => selectDistrict(district.id)}
+            onClick={() => navigateToDistrict(district.id)}
             className={`truncate rounded-lg border px-2.5 py-2 text-left text-[10px] transition ${
               district.id === activeDistrictId
                 ? 'border-[#ff3030]/50 bg-[#ff3030]/10 text-white'
@@ -178,7 +191,9 @@ export function CityMiniMap() {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
         <p className="font-mono text-[10px] text-white/60">
-          {discoveredDistrictIds.length}/{CITY_DISTRICTS.length} destinations · {collectedItemIds.length}/7 artifacts
+          <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-300 align-middle" />
+          Your position · {discoveredDistrictIds.length}/{CITY_DISTRICTS.length} destinations
+          · {collectedItemIds.length}/7 artifacts
         </p>
         <Button
           size="sm"
