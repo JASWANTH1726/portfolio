@@ -9,14 +9,12 @@ export function CentralPlaza() {
   const outerHaloRef = useRef<Mesh>(null);
   const spireCoreRef = useRef<Group>(null);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (outerHaloRef.current) {
-      outerHaloRef.current.rotation.z += delta * 0.25;
+      outerHaloRef.current.rotation.z += delta * 0.04;
     }
     if (spireCoreRef.current) {
-      spireCoreRef.current.rotation.y += delta * 0.45;
-      spireCoreRef.current.position.y =
-        3.1 + Math.sin(state.clock.getElapsedTime() * 1.5) * 0.14;
+      spireCoreRef.current.rotation.y += delta * 0.03;
     }
   });
 
@@ -58,7 +56,7 @@ export function CentralPlaza() {
       {/* Glowing crimson perimeter ring */}
       <mesh ref={outerHaloRef} position={[0, 0.52, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[3.32, 3.52, 48]} />
-        <meshBasicMaterial color="#ff3030" transparent opacity={0.85} />
+        <meshBasicMaterial color="#9f3d3d" transparent opacity={0.32} />
       </mesh>
 
       {/* 4 Architectural curved promenade ribs converging on the monument */}

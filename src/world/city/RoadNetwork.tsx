@@ -13,13 +13,13 @@ const ROAD_SEGMENTS: readonly RoadSegment[] = [
   // Primary East-West Avenue
   { position: [0, 0.03, 0], size: [54, 4.2] },
   // Northern District Connector (Innovation Lab <-> Career Centre)
-  { position: [0, 0.03, -10], size: [48, 3.4] },
+  { position: [0, 0.03, -13], size: [60, 3.4] },
   // Southern District Connector (Project District <-> Achievement Museum)
-  { position: [0, 0.03, 14], size: [48, 3.4] },
+  { position: [0, 0.03, 17], size: [60, 3.4] },
   // West Outer Boulevard
-  { position: [-21, 0.03, 2], size: [3.4, 34] },
+  { position: [-27, 0.03, 2], size: [3.4, 46] },
   // East Outer Boulevard
-  { position: [21, 0.03, 2], size: [3.4, 34] },
+  { position: [27, 0.03, 2], size: [3.4, 46] },
 ];
 
 interface BridgeSpec {
@@ -96,7 +96,7 @@ export function RoadNetwork() {
         />
       </mesh>
 
-      {/* Outer perimeter glowing edge trim */}
+      {/* Quiet perimeter edge trim */}
       <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[50.5, 50.85, 4]} />
         <meshBasicMaterial color="#1e293b" transparent opacity={0.45} />
@@ -113,7 +113,7 @@ export function RoadNetwork() {
           clearcoatRoughness={0.1}
         />
       </mesh>
-      {/* Canal inner & outer glowing waterline */}
+      {/* Canal inner & outer waterline */}
       <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[7.32, 7.48, 48]} />
         <meshBasicMaterial color="#38bdf8" transparent opacity={0.48} />

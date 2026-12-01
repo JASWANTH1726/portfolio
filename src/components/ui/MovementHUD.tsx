@@ -21,34 +21,6 @@ export function MovementHUD() {
 
   return (
     <>
-      <div className="pointer-events-none fixed bottom-4 left-4 z-20 hidden select-none sm:left-auto sm:right-4 sm:block">
-        <div className="rounded-[10px] border border-sky-400/30 bg-[rgba(0,8,20,0.78)] px-3.5 py-2 font-mono text-[10px] leading-[1.7] text-slate-400 shadow-lg backdrop-blur-md sm:text-[11px]">
-          <div className="mb-1 text-[9px] font-bold tracking-[0.12em] text-sky-300">
-            {controlMode === 'free' ? 'FREE CAMERA' : 'CHARACTER'}
-          </div>
-          {controlMode === 'free' ? (
-            <>
-              <div><span className="text-slate-100">W A S D</span> · Move camera</div>
-              <div><span className="text-slate-100">Q / E</span> · Down / up</div>
-              <div><span className="text-slate-100">Left drag</span> · Orbit</div>
-              <div><span className="text-slate-100">Right drag</span> · Pan</div>
-              <div><span className="text-slate-100">Scroll</span> · Zoom</div>
-              <div><span className="text-slate-100">R / F</span> · Reset / focus player</div>
-              <div>Double-click a building to focus</div>
-            </>
-          ) : (
-            <>
-              <div><span className="text-slate-100">W A S D</span> / Arrows · Move</div>
-              <div><span className="text-slate-100">Shift</span> · Run</div>
-              <div><span className="text-slate-100">Click ground</span> · Move to destination</div>
-              <div><span className="text-slate-100">Click building / E</span> · Enter</div>
-              <div><span className="text-slate-100">Mouse drag</span> · Rotate camera</div>
-              <div><span className="text-slate-100">M / P</span> · Map / pause</div>
-            </>
-          )}
-        </div>
-      </div>
-
       {controlMode === 'character' && (
         <VirtualJoystick
           disabled={isPaused}

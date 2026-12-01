@@ -1,7 +1,7 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { Html, Line } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { MathUtils, type Group, type Mesh } from 'three';
+import type { Mesh } from 'three';
 import { STUDENT_LINK_MANAGER_LIVE_URL } from '@/data/projects';
 import { useCityStore } from '@/store/useCityStore';
 
@@ -386,25 +386,13 @@ function SketchCanvas() {
 }
 
 function CreativeStudio() {
-  const drawingBoard = useRef<Group>(null);
-  useFrame((state, delta) => {
-    if (drawingBoard.current) {
-      drawingBoard.current.rotation.y = MathUtils.damp(
-        drawingBoard.current.rotation.y,
-        Math.sin(state.clock.elapsedTime * 0.25) * 0.025,
-        2,
-        delta
-      );
-    }
-  });
-
   return (
     <group>
       <mesh position={[0, 0.12, 0]} receiveShadow>
         <boxGeometry args={[8.4, 0.24, 7]} />
         <meshStandardMaterial color="#242230" roughness={0.58} metalness={0.28} />
       </mesh>
-      <group ref={drawingBoard} position={[0, 2.6, -2.35]}>
+      <group position={[0, 2.6, -2.35]}>
         <mesh castShadow>
           <boxGeometry args={[4.5, 2.8, 0.16]} />
           <meshStandardMaterial color="#322d3b" metalness={0.5} roughness={0.34} />

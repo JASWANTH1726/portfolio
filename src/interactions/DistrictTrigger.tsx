@@ -164,7 +164,6 @@ export function DistrictTrigger({
             {district.code}
           </span>
           {district.name}
-          {isHovered && <span className="ml-2 text-white/60">· Click to enter</span>}
         </div>
       </Html>
     </group>

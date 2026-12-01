@@ -3,10 +3,8 @@ import { Line } from '@react-three/drei';
 import type { ThreeEvent } from '@react-three/fiber';
 import { CITY_DISTRICTS } from '@/data/districts';
 import { DistrictTrigger } from '@/interactions/DistrictTrigger';
-import { InteractiveCityObject } from '@/interactions/InteractiveCityObject';
 import { CityPropsInstanced } from '@/world/city/CityPropsInstanced';
 import { RoadNetwork } from '@/world/city/RoadNetwork';
-import { SkylineContextBlocks } from '@/world/city/SkylineContextBlocks';
 import { AchievementMuseum } from '@/world/city/districts/AchievementMuseum';
 import { CareerCentre } from '@/world/city/districts/CareerCentre';
 import { CentralPlaza } from '@/world/city/districts/CentralPlaza';
@@ -19,15 +17,6 @@ import { useCityStore } from '@/store/useCityStore';
 import type { Vector3Tuple } from '@/types/portfolio';
 import { CityVehicles } from '@/world/city/CityVehicles';
 
-const ARTIFACT_OFFSETS: readonly [number, number][] = [
-  [9.4, 6.2],
-  [6.4, 5.8],
-  [-6.4, 5.8],
-  [6.4, 5.8],
-  [-6.4, 5.8],
-  [6.4, 5.8],
-  [6.4, 6.2],
-];
 
 /**
  * Composes the miniature futuristic city with progressive Suspense boundaries
@@ -115,39 +104,9 @@ export function CityWorld() {
 
       {/* Progressive urban context & instanced props */}
       <Suspense fallback={null}>
-        <SkylineContextBlocks />
         <CityPropsInstanced />
         <CityVehicles reducedMotion={reducedMotion} />
       </Suspense>
-
-      <InteractiveCityObject
-        id="innovation-relay-terminal"
-        title="Innovation relay"
-        description="Open the skills dossier to explore the technologies used across the portfolio."
-        position={[7, 0, 5.5]}
-        accentColor="#38bdf8"
-        kind="terminal"
-        section="skills"
-      />
-
-      {CITY_DISTRICTS.map((district, index) => {
-        const [offsetX, offsetZ] = ARTIFACT_OFFSETS[index];
-        return (
-          <InteractiveCityObject
-            key={`artifact-${district.id}`}
-            id={`artifact-${district.id}`}
-            title={`${district.name} data crystal`}
-            description="A collectible technology artifact. Collect it to earn 25 discovery points."
-            position={[
-              district.position[0] + offsetX,
-              0.95,
-              district.position[2] + offsetZ,
-            ]}
-            accentColor={district.accentColor}
-            kind="artifact"
-          />
-        );
-      })}
     </group>
   );
 }

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { GlassPanel } from '@/components/ui/GlassPanel';
@@ -16,6 +17,7 @@ import { PORTFOLIO_DATA } from '@/data/portfolio';
 import { useCityStore } from '@/store/useCityStore';
 
 export function AppShell() {
+  const [projectStage, setProjectStage] = useState<'Overview' | 'Demo' | 'Technical' | 'Links'>('Overview');
   const phase = useCityStore((state) => state.phase);
   const activeDistrictId = useCityStore((state) => state.activeDistrictId);
   const selectedProjectId = useCityStore((state) => state.selectedProjectId);
@@ -60,14 +62,12 @@ export function AppShell() {
               <Badge tone="accent">
                 Sector {currentDistrict.code}
               </Badge>
-              <span className="font-mono text-[10px] text-white/45">
-                Drag · Scroll
-              </span>
+              <span className="font-mono text-[10px] text-white/45">Explore</span>
             </div>
             <h1 className="mt-1.5 font-[family-name:var(--font-display)] text-2xl leading-none tracking-wide text-white uppercase">
               {currentDistrict.name}
             </h1>
-            <p className="mt-1 text-xs text-white/70">{currentDistrict.subtitle}</p>
+            <p className="mt-1 max-w-[18rem] text-xs text-white/65">{currentDistrict.subtitle}</p>
             {isGuidedTourActive && (
               <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-sky-300">
                 Guided route · {guidedTourIndex + 1}/{districts.length}
@@ -97,29 +97,8 @@ export function AppShell() {
                 onClick={() => openPanel(currentDistrict.mappedSection)}
               >
                 <Icon name="layers" size={14} />
-                View {currentDistrict.mappedSection}
+                Details
               </Button>
-              {activeDistrictId !== 'central-plaza' ? (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => selectDistrict('central-plaza', false)}
-                >
-                  <Icon name="compass" size={14} />
-                  City Overview
-                </Button>
-              ) : (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  href={profile.contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon name="github" size={14} />
-                  GitHub
-                </Button>
-              )}
             </div>
           </GlassPanel>
         )}
@@ -159,14 +138,17 @@ export function AppShell() {
             <section className="mt-3 border-t border-white/10 pt-3">
               <nav
                 aria-label="Project showcases"
-                className="grid grid-cols-2 gap-1.5"
+                className="grid grid-cols-2 gap-1"
               >
                 {PORTFOLIO_DATA.projects.map((project) => (
                   <button
                     key={project.id}
                     type="button"
                     aria-pressed={project.id === selectedProject.id}
-                    onClick={() => setSelectedProjectId(project.id)}
+                    onClick={() => {
+                      setSelectedProjectId(project.id);
+                      setProjectStage('Overview');
+                    }}
                     className={`truncate rounded border px-2 py-1.5 text-left text-[10px] transition ${
                       project.id === selectedProject.id
                         ? 'border-sky-200/50 bg-sky-300/10 text-white'
@@ -180,43 +162,48 @@ export function AppShell() {
                   </button>
                 ))}
               </nav>
-              <details className="mt-2 border-t border-white/10 pt-2">
-                <summary className="cursor-pointer text-xs font-semibold text-white/85">
-                  Project details · {selectedProject.title}
-                </summary>
-                <p className="mt-2 text-[10px] leading-relaxed text-white/70">
-                  {selectedProject.description}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1">
-                  {selectedProject.techStack.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[8px] text-white/60"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {selectedProject.links.map((link) => (
-                    <a
-                      key={`${selectedProject.id}-${link.label}`}
-                      href={link.url}
-                      target={link.kind === 'download' ? undefined : '_blank'}
-                      rel={link.kind === 'download' ? undefined : 'noopener noreferrer'}
-                      download={link.downloadFilename}
-                      className="font-mono text-[9px] uppercase text-sky-200 underline decoration-sky-200/40 underline-offset-2 hover:text-white"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-                {selectedProject.deploymentNote && (
-                  <p className="mt-2 text-[9px] text-amber-100/70">
-                    {selectedProject.deploymentNote}
-                  </p>
+              <nav aria-label="Project presentation sequence" className="mt-2 flex gap-1">
+                {(['Overview', 'Demo', 'Technical', 'Links'] as const).map((stage) => (
+                  <button
+                    key={stage}
+                    type="button"
+                    aria-pressed={projectStage === stage}
+                    onClick={() => setProjectStage(stage)}
+                    className={`rounded px-2 py-1 font-mono text-[8px] uppercase ${
+                      projectStage === stage
+                        ? 'bg-white text-[#111827]'
+                        : 'border border-white/10 text-white/60'
+                    }`}
+                  >
+                    {stage}
+                  </button>
+                ))}
+              </nav>
+              <div className="mt-2 text-[10px] leading-relaxed text-white/70">
+                {projectStage === 'Overview' && <p>{selectedProject.description}</p>}
+                {projectStage === 'Demo' && (
+                  <p>{selectedProject.deploymentNote ?? 'Use the spatial exhibit to explore this project’s implemented workflow.'}</p>
                 )}
-              </details>
+                {projectStage === 'Technical' && (
+                  <p>{selectedProject.techStack.join(' · ')}</p>
+                )}
+                {projectStage === 'Links' && (
+                  <div className="flex flex-wrap gap-3">
+                    {selectedProject.links.map((link) => (
+                      <a
+                        key={`${selectedProject.id}-${link.label}`}
+                        href={link.url}
+                        target={link.kind === 'download' ? undefined : '_blank'}
+                        rel={link.kind === 'download' ? undefined : 'noopener noreferrer'}
+                        download={link.downloadFilename}
+                        className="font-mono text-[9px] uppercase text-sky-200 underline decoration-sky-200/40 underline-offset-2"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </section>
           )}
         </div>

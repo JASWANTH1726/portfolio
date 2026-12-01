@@ -10,7 +10,7 @@ export function CommunicationHub() {
 
   useFrame((state) => {
     if (dishGroupRef.current) {
-      dishGroupRef.current.rotation.y = Math.sin(state.clock.getElapsedTime() * 0.45) * 0.4;
+      dishGroupRef.current.rotation.y = Math.sin(state.clock.getElapsedTime() * 0.12) * 0.12;
     }
   });
 

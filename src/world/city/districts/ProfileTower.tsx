@@ -103,11 +103,11 @@ export function ProfileTower() {
       {/* Vertical glowing cyan & crimson architectural fins */}
       <mesh position={[-2.12, 8.4, 0]}>
         <boxGeometry args={[0.12, 4.7, 0.22]} />
-        <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={1.6} />
+        <meshStandardMaterial color="#88b2c2" emissive="#38bdf8" emissiveIntensity={0.35} />
       </mesh>
       <mesh position={[2.12, 8.4, 0]}>
         <boxGeometry args={[0.12, 4.7, 0.22]} />
-        <meshStandardMaterial color="#ff3030" emissive="#ff3030" emissiveIntensity={1.5} />
+        <meshStandardMaterial color="#b18f82" emissive="#ff3030" emissiveIntensity={0.25} />
       </mesh>
 
       {/* Setback terrace glow rings */}

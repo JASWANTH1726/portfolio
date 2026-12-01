@@ -12,7 +12,7 @@ export function InnovationLab() {
 
   useFrame((_, delta) => {
     if (ringRef.current) {
-      ringRef.current.rotation.y += delta * 0.4;
+      ringRef.current.rotation.y += delta * 0.06;
     }
   });
 
