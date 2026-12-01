@@ -18,6 +18,11 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     ],
     links: [
       {
+        label: 'Live Demo',
+        url: 'https://jaswanthjai.pythonanywhere.com/',
+        kind: 'live',
+      },
+      {
         label: 'GitHub Repository',
         url: 'https://github.com/JASWANTH1726/CodeAlpha_projectname',
         kind: 'github',
@@ -30,7 +35,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
       },
     ],
     deploymentNote:
-      'Flask + SQLite backend source lives separately in run_url_shortener.py and requires a Python-capable host.',
+      'The standalone Flask form is hosted separately; the 3D exhibit is a visual showcase and does not submit links.',
   },
   {
     id: 'newshub',
