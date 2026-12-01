@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Group, MathUtils } from 'three';
+import { Group, MathUtils, Mesh } from 'three';
 
 interface VehicleSpec {
   position: [number, number, number];
@@ -30,12 +30,14 @@ function RealisticCar({
   reducedMotion: boolean;
 }) {
   const group = useRef<Group>(null);
+  const wheelRefs = useRef<Mesh[]>([]);
   const phase = spec.offset;
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     if (!group.current) return;
     const elapsed = reducedMotion ? 0 : state.clock.elapsedTime;
-    const travel = phase + elapsed * spec.speed;
+    const junctionPause = (Math.sin(elapsed * 0.22 + phase * 0.5) + 1) * 0.5;
+    const travel = phase + elapsed * spec.speed * (0.68 + junctionPause * 0.32);
     if (spec.route === 'north') {
       group.current.position.z = MathUtils.euclideanModulo(travel + 34, 68) - 34;
       group.current.position.x = spec.position[0];
@@ -43,6 +45,9 @@ function RealisticCar({
       group.current.position.x = MathUtils.euclideanModulo(travel + 34, 68) - 34;
       group.current.position.z = spec.position[2];
     }
+    wheelRefs.current.forEach((wheel) => {
+      wheel.rotation.x -= spec.speed * delta * (reducedMotion ? 0 : 1);
+    });
   });
 
   return (
@@ -62,7 +67,15 @@ function RealisticCar({
       </mesh>
       {[-0.58, 0.58].map((x) =>
         [-0.42, 0.42].map((z) => (
-          <mesh key={`${x}-${z}`} position={[x, 0.18, z]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          <mesh
+            key={`${x}-${z}`}
+            ref={(mesh) => {
+              if (mesh && !wheelRefs.current.includes(mesh)) wheelRefs.current.push(mesh);
+            }}
+            position={[x, 0.18, z]}
+            rotation={[0, 0, Math.PI / 2]}
+            castShadow
+          >
             <cylinderGeometry args={[0.16, 0.16, 0.12, 12]} />
             <meshStandardMaterial color="#111318" roughness={0.82} />
           </mesh>
@@ -78,9 +91,31 @@ function RealisticCar({
   );
 }
 
-function Person({ position, rotation = 0 }: { position: [number, number, number]; rotation?: number }) {
+function Person({
+  position,
+  rotation = 0,
+  reducedMotion,
+}: {
+  position: [number, number, number];
+  rotation?: number;
+  reducedMotion: boolean;
+}) {
+  const personRef = useRef<Group>(null);
+  const leftLeg = useRef<Mesh>(null);
+  const rightLeg = useRef<Mesh>(null);
+
+  useFrame((state) => {
+    if (!personRef.current) return;
+    const elapsed = reducedMotion ? 0 : state.clock.elapsedTime;
+    const distance = reducedMotion ? 0 : Math.sin(elapsed * 0.18 + position[0]) * 0.35;
+    personRef.current.position.x = position[0] + distance;
+    const step = reducedMotion ? 0 : Math.sin(elapsed * 1.8 + position[2]) * 0.18;
+    if (leftLeg.current) leftLeg.current.rotation.x = step;
+    if (rightLeg.current) rightLeg.current.rotation.x = -step;
+  });
+
   return (
-    <group position={position} rotation={[0, rotation, 0]}>
+    <group ref={personRef} position={position} rotation={[0, rotation, 0]}>
       <mesh position={[0, 0.62, 0]} castShadow>
         <capsuleGeometry args={[0.12, 0.7, 4, 8]} />
         <meshStandardMaterial color="#31414f" roughness={0.82} />
@@ -90,7 +125,12 @@ function Person({ position, rotation = 0 }: { position: [number, number, number]
         <meshStandardMaterial color="#a87550" roughness={0.72} />
       </mesh>
       {[-0.11, 0.11].map((x) => (
-        <mesh key={x} position={[x, 0.12, 0]} castShadow>
+        <mesh
+          key={x}
+          ref={x < 0 ? leftLeg : rightLeg}
+          position={[x, 0.12, 0]}
+          castShadow
+        >
           <cylinderGeometry args={[0.045, 0.055, 0.24, 8]} />
           <meshStandardMaterial color="#171a20" roughness={0.65} />
         </mesh>
@@ -123,7 +163,12 @@ export function CityVehicles({ reducedMotion }: { reducedMotion: boolean }) {
         />
       ))}
       {people.map(([x, y, z, rotation], index) => (
-        <Person key={index} position={[x, y, z]} rotation={rotation} />
+        <Person
+          key={index}
+          position={[x, y, z]}
+          rotation={rotation}
+          reducedMotion={reducedMotion}
+        />
       ))}
     </group>
   );

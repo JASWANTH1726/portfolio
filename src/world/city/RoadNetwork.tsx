@@ -1,4 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import type { Group, PointLight } from 'three';
+import { useCityStore } from '@/store/useCityStore';
 import { getCityTextures } from '@/world/city/cityTextures';
 
 interface RoadSegment {
@@ -71,6 +74,51 @@ function CanalBridge({ position, rotationY, accent }: BridgeSpec) {
           </mesh>
         </group>
       ))}
+    </group>
+  );
+}
+
+function TrafficSignal({ position, rotation = 0 }: { position: [number, number, number]; rotation?: number }) {
+  const signalRef = useRef<Group>(null);
+  const redRef = useRef<PointLight>(null);
+  const greenRef = useRef<PointLight>(null);
+  const reducedMotion = useCityStore((state) => state.reducedMotion);
+
+  useFrame((state) => {
+    if (reducedMotion) {
+      if (redRef.current) redRef.current.intensity = 1.8;
+      if (greenRef.current) greenRef.current.intensity = 0.12;
+      return;
+    }
+    const cycle = (state.clock.elapsedTime * 0.055) % 1;
+    if (redRef.current) redRef.current.intensity = cycle < 0.5 ? 1.8 : 0.12;
+    if (greenRef.current) greenRef.current.intensity = cycle >= 0.5 ? 1.8 : 0.12;
+  });
+
+  return (
+    <group ref={signalRef} position={position} rotation={[0, rotation, 0]}>
+      <mesh position={[0, 1.05, 0]} castShadow>
+        <cylinderGeometry args={[0.045, 0.065, 2.1, 8]} />
+        <meshStandardMaterial color="#27323d" metalness={0.82} roughness={0.24} />
+      </mesh>
+      <mesh position={[0, 1.95, 0]} castShadow>
+        <boxGeometry args={[0.24, 0.58, 0.18]} />
+        <meshStandardMaterial color="#151b20" metalness={0.5} roughness={0.3} />
+      </mesh>
+      <pointLight
+        ref={redRef}
+        position={[0, 2.09, 0.12]}
+        distance={2.2}
+        intensity={1.8}
+        color="#ef4444"
+      />
+      <pointLight
+        ref={greenRef}
+        position={[0, 1.82, 0.12]}
+        distance={2.2}
+        intensity={0.12}
+        color="#22c55e"
+      />
     </group>
   );
 }
@@ -196,6 +244,18 @@ export function RoadNetwork() {
       {/* 4 Architectural Canal Bridges */}
       {CANAL_BRIDGES.map((bridge, idx) => (
         <CanalBridge key={idx} {...bridge} />
+      ))}
+
+      {/* Minimal paired traffic signals for the central avenue junction */}
+      {[
+        [-5.2, 0.12, -5.2, 0],
+        [5.2, 0.12, 5.2, Math.PI],
+      ].map(([x, y, z, rotation], index) => (
+        <TrafficSignal
+          key={`traffic-signal-${index}`}
+          position={[x, y, z]}
+          rotation={rotation}
+        />
       ))}
 
       {/* Elevated glass skywalk linking North-West & North-East districts */}

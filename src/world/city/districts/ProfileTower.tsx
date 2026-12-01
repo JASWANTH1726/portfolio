@@ -1,4 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import type { Mesh } from 'three';
+import { useCityStore } from '@/store/useCityStore';
 import { getCityTextures } from '@/world/city/cityTextures';
 
 /**
@@ -6,6 +9,17 @@ import { getCityTextures } from '@/world/city/cityTextures';
  */
 export function ProfileTower() {
   const textures = useMemo(() => getCityTextures(), []);
+  const beaconRef = useRef<Mesh>(null);
+  const reducedMotion = useCityStore((state) => state.reducedMotion);
+
+  useFrame((state) => {
+    if (!beaconRef.current) return;
+    const material = beaconRef.current.material;
+    if (!('emissiveIntensity' in material)) return;
+    material.emissiveIntensity = reducedMotion
+      ? 1.2
+      : 1.2 + (Math.sin(state.clock.elapsedTime * 1.1) > 0.72 ? 1.4 : 0);
+  });
 
   return (
     <group>
@@ -129,7 +143,7 @@ export function ProfileTower() {
         <cylinderGeometry args={[0.04, 0.1, 3.0, 8]} />
         <meshStandardMaterial color="#e2e8f0" metalness={0.9} roughness={0.15} />
       </mesh>
-      <mesh position={[0, 18.05, 0]}>
+      <mesh ref={beaconRef} position={[0, 18.05, 0]}>
         <sphereGeometry args={[0.14, 12, 12]} />
         <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={2.5} />
       </mesh>
