@@ -6,7 +6,7 @@ A responsive personal portfolio for Buddha Jaswanth Jai, a Computer Science Engi
 
 - Frontend: React, TypeScript, Vite, Three.js, React Three Fiber, Drei, GSAP, and Zustand
 - Student Link Manager backend: Python 3.10+, Flask, Flask-SQLAlchemy, and SQLite
-- Hosting: static frontend on Netlify; Flask backend requires a separate Python-capable host
+- Hosting: static frontend on Netlify; Flask backend on PythonAnywhere
 - Current portfolio URL: <https://charming-stardust-a081e4.netlify.app/>
 
 ## Project structure
@@ -52,7 +52,8 @@ A Flask application that creates six-character short links, stores destinations 
 
 - Stack: Python, Flask, Flask-SQLAlchemy, SQLite, and Jinja
 - [GitHub repository](https://github.com/JASWANTH1726/CodeAlpha_projectname)
-- No working public live demo is linked from the portfolio. The previously deployed frontend calls a localhost API, and the Flask backend must be hosted separately.
+- [Live URL shortener](https://jaswanthjai.pythonanywhere.com/)
+- The backend is a standalone form and is not currently wired to the portfolio's URL-shortener interface.
 
 ### NewsHub
 
@@ -124,7 +125,11 @@ Start the local development server with:
 python run_url_shortener.py
 ```
 
-`DATABASE_URL` defaults to SQLite in Flask's instance directory. In production, configure a persistent database or persistent disk, `APP_ENV=production`, `PUBLIC_BASE_URL` as the public HTTPS origin, and `ALLOWED_REDIRECT_HOSTS` as a comma-separated list of exact permitted hostnames. The Procfile runs the app with Waitress; it is not used by Netlify's static portfolio deployment.
+`DATABASE_URL` defaults to SQLite in Flask's instance directory. In production, configure a persistent database or persistent disk, `APP_ENV=production`, `PUBLIC_BASE_URL` as the public HTTPS origin, and `ALLOWED_REDIRECT_HOSTS` as a comma-separated list of exact permitted hostnames. The PythonAnywhere WSGI configuration imports `run_url_shortener:app` using the `/home/jaswanthjai/.virtualenvs/url-shortener` virtualenv and stores SQLite data under `/home/jaswanthjai/url-shortener-data/`. Its production environment file and generated secret are kept outside the repository. The Procfile runs the app with Waitress; it is not used by Netlify's static portfolio deployment.
+
+The `.env.example` allowlist is limited to exact portfolio and live-demo hostnames verified during deployment setup. Update it deliberately when project destinations change; subdomains are not wildcarded.
+
+PythonAnywhere's free web app requires a monthly login and renewal; its free-tier usage limits and hosting terms mean uptime is not guaranteed permanently.
 
 Run the focused backend tests with:
 
@@ -132,18 +137,18 @@ Run the focused backend tests with:
 python -m unittest discover -s tests -v
 ```
 
-## Netlify deployment
+## Deployment
 
-The new frontend deployment settings in `netlify.toml` are:
+The portfolio frontend is live on Netlify at <https://charming-stardust-a081e4.netlify.app/>. Its build settings in `netlify.toml` are:
 
 - Build command: `npm run build`
 - Publish directory: `dist`
 
-Keep the existing production site at <https://charming-stardust-a081e4.netlify.app/> available while testing the new frontend. First use a Netlify Deploy Preview or a separate staging site; do not repoint the existing production site or domain until the preview has been verified and production replacement is explicitly approved.
+Use a Netlify Deploy Preview to verify future frontend changes before publishing them to production.
 
-Before switching production, verify the root page, profile image, resume PDF, favicon, character GLB, reference-photo privacy decision, project links, and browser console on the preview URL. The current frontend has no client-side routes, so it does not require an SPA fallback redirect. Its asset URLs use the domain root; deploying under a URL subpath would require changing the Vite base and asset paths.
+The current frontend has no client-side routes, so it does not require an SPA fallback redirect. Its asset URLs use the domain root; deploying under a URL subpath would require changing the Vite base and asset paths.
 
-Netlify serves the portfolio as static files; it will not execute `run_url_shortener.py`, create short links, or provide a Flask API. Deploy that backend separately to a Python-capable host and configure its environment there.
+Netlify serves the portfolio as static files and does not execute `run_url_shortener.py`; the separate Flask backend is hosted at <https://jaswanthjai.pythonanywhere.com/>.
 
 ## Security
 
@@ -154,4 +159,7 @@ Netlify serves the portfolio as static files; it will not execute `run_url_short
 
 ## Deployment status
 
-The existing public site and its current portrait, resume, and favicon were reachable on 2026-11-30. The React/Vite frontend in this working tree has not been deployed; no new public URL is available yet. Keep the existing site live until a separate preview passes verification and a production switch is approved.
+- Frontend: <https://charming-stardust-a081e4.netlify.app/>
+- Flask backend: <https://jaswanthjai.pythonanywhere.com/>
+- Backend verified on 2026-12-01: form loads, allowed URLs create and redirect, unlisted hosts are rejected, and saved links persist after a web-app reload.
+- PythonAnywhere free-tier web apps require a monthly keep-alive renewal and are not guaranteed permanent.
