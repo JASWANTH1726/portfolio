@@ -2,6 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { Html, Line } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { MathUtils, type Group, type Mesh } from 'three';
+import { STUDENT_LINK_MANAGER_LIVE_URL } from '@/data/projects';
 import { useCityStore } from '@/store/useCityStore';
 
 function ServerRack({ position }: { position: [number, number, number] }) {
@@ -95,13 +96,23 @@ function LinkManagerEnvironment() {
       </group>
       <DataPackets />
       <Html position={[1.5, 1.55, 2.45]} center style={{ pointerEvents: 'auto' }}>
-        <button
-          type="button"
-          onClick={() => setShowRouteInfo((visible) => !visible)}
-          className="rounded border border-cyan-100/25 bg-[#071118]/95 px-2 py-1 font-mono text-[8px] uppercase text-cyan-100"
-        >
-          {showRouteInfo ? 'Hide URL flow details' : 'URL routing visualization · Inspect flow'}
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => setShowRouteInfo((visible) => !visible)}
+            className="rounded border border-cyan-100/25 bg-[#071118]/95 px-2 py-1 font-mono text-[8px] uppercase text-cyan-100"
+          >
+            {showRouteInfo ? 'Hide URL flow details' : 'URL routing visualization · Inspect flow'}
+          </button>
+          <a
+            href={STUDENT_LINK_MANAGER_LIVE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded border border-cyan-100/25 bg-[#071118]/95 px-2 py-1 font-mono text-[8px] uppercase text-cyan-100"
+          >
+            Open live form
+          </a>
+        </div>
       </Html>
       {showRouteInfo && (
         <Html position={[1.5, 2.45, 2.45]} center style={{ pointerEvents: 'none' }}>

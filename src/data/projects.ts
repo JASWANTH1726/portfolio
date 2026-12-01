@@ -1,5 +1,7 @@
 import type { ProjectEntry } from '@/types/portfolio';
 
+export const STUDENT_LINK_MANAGER_LIVE_URL = 'https://jaswanthjai.pythonanywhere.com/';
+
 export const PROJECTS_DATA: readonly ProjectEntry[] = [
   {
     id: 'student-link-manager',
@@ -19,7 +21,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     links: [
       {
         label: 'Live Demo',
-        url: 'https://jaswanthjai.pythonanywhere.com/',
+        url: STUDENT_LINK_MANAGER_LIVE_URL,
         kind: 'live',
       },
       {
