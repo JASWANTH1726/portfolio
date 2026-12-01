@@ -17,6 +17,7 @@ import { ProjectDistrict } from '@/world/city/districts/ProjectDistrict';
 import { findCityPath } from '@/player/pathfinding';
 import { useCityStore } from '@/store/useCityStore';
 import type { Vector3Tuple } from '@/types/portfolio';
+import { CityVehicles } from '@/world/city/CityVehicles';
 
 const ARTIFACT_OFFSETS: readonly [number, number][] = [
   [9.4, 6.2],
@@ -33,6 +34,7 @@ const ARTIFACT_OFFSETS: readonly [number, number][] = [
  * and clean separation between 3D architecture and interaction triggers.
  */
 export function CityWorld() {
+  const reducedMotion = useCityStore((state) => state.reducedMotion);
   const byId = Object.fromEntries(
     CITY_DISTRICTS.map((district) => [district.id, district])
   );
@@ -115,6 +117,7 @@ export function CityWorld() {
       <Suspense fallback={null}>
         <SkylineContextBlocks />
         <CityPropsInstanced />
+        <CityVehicles reducedMotion={reducedMotion} />
       </Suspense>
 
       <InteractiveCityObject

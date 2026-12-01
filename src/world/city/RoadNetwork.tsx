@@ -154,6 +154,23 @@ export function RoadNetwork() {
         </group>
       ))}
 
+      {/* Subtle pedestrian crosswalks at the main junctions */}
+      {[
+        [0, 0.092, -5.1, 0],
+        [0, 0.092, 5.1, 0],
+        [-5.1, 0.092, 0, Math.PI / 2],
+        [5.1, 0.092, 0, Math.PI / 2],
+      ].map(([x, y, z, rotation], index) => (
+        <group key={`crosswalk-${index}`} position={[x, y, z]} rotation={[0, rotation, 0]}>
+          {[-2.4, -1.2, 0, 1.2, 2.4].map((offset) => (
+            <mesh key={offset} position={[offset, 0, 0]}>
+              <boxGeometry args={[0.55, 0.012, 3.2]} />
+              <meshStandardMaterial color="#cbd5e1" roughness={0.6} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+
       {/* Crisp dashed lane divider strips on N-S & E-W boulevards */}
       {[-22, -16, -5, 5, 16, 22].map((offset) => (
         <group key={`lane-${offset}`}>

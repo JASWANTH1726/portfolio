@@ -30,6 +30,18 @@ export function InnovationLab() {
         <meshStandardMaterial color="#1f293d" metalness={0.78} roughness={0.28} />
       </mesh>
 
+      {/* Service seams and transparent entrance lobby */}
+      {[-2.1, 2.1].map((x) => (
+        <mesh key={`lab-entry-${x}`} position={[x, 1.12, 3.05]} castShadow>
+          <boxGeometry args={[0.08, 1.55, 0.12]} />
+          <meshStandardMaterial color="#bfcbd2" metalness={0.82} roughness={0.18} />
+        </mesh>
+      ))}
+      <mesh position={[0, 1.12, 3.15]} castShadow>
+        <boxGeometry args={[3.8, 1.55, 0.12]} />
+        <meshPhysicalMaterial color="#9ad2e5" transparent opacity={0.38} roughness={0.08} metalness={0.18} clearcoat={1} />
+      </mesh>
+
       {/* Geodesic glass atrium dome */}
       <mesh position={[0, 2.0, 0]} castShadow>
         <sphereGeometry args={[2.9, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />

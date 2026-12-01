@@ -17,6 +17,18 @@ export function AchievementMuseum() {
         <meshStandardMaterial color="#232e42" metalness={0.65} roughness={0.34} />
       </mesh>
 
+      {/* Stone paving joints and low forecourt walls */}
+      {[-3.2, -1.6, 0, 1.6, 3.2].map((x) => (
+        <mesh key={`museum-paver-${x}`} position={[x, 0.535, 0]}>
+          <boxGeometry args={[0.018, 0.012, 7]} />
+          <meshStandardMaterial color="#111827" roughness={0.82} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.62, 4.0]} castShadow receiveShadow>
+        <boxGeometry args={[7.2, 0.44, 0.42]} />
+        <meshStandardMaterial color="#56645f" metalness={0.22} roughness={0.72} />
+      </mesh>
+
       {/* Main glass exhibition sanctuary */}
       <mesh position={[0, 1.9, 0]} castShadow receiveShadow>
         <boxGeometry args={[6.4, 2.8, 5.0]} />

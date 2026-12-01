@@ -14,17 +14,17 @@ export function EnvironmentLighting({
 
   return (
     <>
-      <color attach="background" args={['#060911']} />
-      <fogExp2 attach="fog" args={['#060911', 0.004]} />
+      <color attach="background" args={['#090d18']} />
+      <fogExp2 attach="fog" args={['#090d18', 0.0032]} />
 
       {/* Balanced ambient & hemisphere sky bounce */}
-      <ambientLight intensity={0.42} color="#cbd5e1" />
-      <hemisphereLight args={['#7dd3fc', '#0b101b', 0.55]} />
+      <ambientLight intensity={0.34} color="#d8e2ea" />
+      <hemisphereLight args={['#91b8d1', '#17191f', 0.68]} />
 
       {/* Main architectural isometric sun/key light with wide city shadow frustum */}
       <directionalLight
         position={[32, 46, 26]}
-        intensity={1.9}
+        intensity={2.25}
         color="#f8fafc"
         castShadow={!performanceMode}
         shadow-mapSize-width={performanceMode ? 512 : 1536}

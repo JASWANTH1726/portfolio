@@ -22,6 +22,14 @@ export function CommunicationHub() {
         <meshStandardMaterial color="#182131" metalness={0.7} roughness={0.32} />
       </mesh>
 
+      {/* Equipment apron rails and service bays */}
+      {[-3.8, 3.8].map((x) => (
+        <mesh key={`hub-apron-${x}`} position={[x, 0.52, 2.7]} castShadow>
+          <boxGeometry args={[0.12, 0.34, 2.3]} />
+          <meshStandardMaterial color="#74818b" metalness={0.82} roughness={0.24} />
+        </mesh>
+      ))}
+
       {/* Curved glass operations wing */}
       <mesh position={[0, 1.45, 0.8]} castShadow receiveShadow>
         <cylinderGeometry args={[3.4, 3.6, 2.2, 16, 1, false, -Math.PI * 0.65, Math.PI * 1.3]} />

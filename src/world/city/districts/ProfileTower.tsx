@@ -12,8 +12,26 @@ export function ProfileTower() {
       {/* Stone & steel plaza podium */}
       <mesh position={[0, 0.2, 0]} receiveShadow castShadow>
         <boxGeometry args={[8.8, 0.4, 8.8]} />
-        <meshStandardMaterial color="#192131" metalness={0.65} roughness={0.35} />
+        <meshStandardMaterial color="#252c35" metalness={0.48} roughness={0.52} />
       </mesh>
+
+      {/* Stone floor panels and real entrance door frame */}
+      {[-2.8, -1.4, 0, 1.4, 2.8].map((x) => (
+        <mesh key={`podium-joint-${x}`} position={[x, 0.425, 0]}>
+          <boxGeometry args={[0.018, 0.012, 8.7]} />
+          <meshStandardMaterial color="#0b1017" roughness={0.8} />
+        </mesh>
+      ))}
+      <mesh position={[0, 1.05, 4.16]} castShadow>
+        <boxGeometry args={[2.4, 1.9, 0.14]} />
+        <meshPhysicalMaterial color="#18313f" metalness={0.42} roughness={0.12} transparent opacity={0.82} clearcoat={1} />
+      </mesh>
+      {[-1.18, 1.18].map((x) => (
+        <mesh key={`entrance-post-${x}`} position={[x, 1.05, 4.25]} castShadow>
+          <boxGeometry args={[0.09, 2.1, 0.12]} />
+          <meshStandardMaterial color="#aab6be" metalness={0.86} roughness={0.18} />
+        </mesh>
+      ))}
 
       {/* Grand cantilevered glass entrance canopy */}
       <mesh position={[0, 1.35, 3.35]} castShadow>

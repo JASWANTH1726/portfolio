@@ -32,6 +32,18 @@ export function CentralPlaza() {
         <meshStandardMaterial color="#202a3d" metalness={0.75} roughness={0.28} />
       </mesh>
 
+      {/* Fountain water surface and concentric stone coping */}
+      <mesh position={[0, 0.52, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <circleGeometry args={[2.7, 64]} />
+        <meshPhysicalMaterial color="#15485f" roughness={0.08} metalness={0.28} clearcoat={1} clearcoatRoughness={0.08} />
+      </mesh>
+      {[0.1, 0.22].map((offset) => (
+        <mesh key={offset} position={[0, 0.58 + offset, 0]}>
+          <cylinderGeometry args={[0.18, 0.32, 0.22, 16]} />
+          <meshPhysicalMaterial color="#d6edf2" transparent opacity={0.42} roughness={0.04} metalness={0.1} />
+        </mesh>
+      ))}
+
       {/* Reflective circular fountain / hologram basin */}
       <mesh position={[0, 0.5, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <ringGeometry args={[1.4, 3.3, 48]} />

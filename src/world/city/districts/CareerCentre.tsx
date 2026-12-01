@@ -15,6 +15,19 @@ export function CareerCentre() {
         <meshStandardMaterial color="#18202f" metalness={0.65} roughness={0.35} />
       </mesh>
 
+      {/* Architectural glass curtain-wall mullions */}
+      {[-3.25, -2.45, -1.65, 1.65, 2.45, 3.25].map((x) => (
+        <mesh key={`career-mullion-${x}`} position={[x, 3.6, 2.18]} castShadow>
+          <boxGeometry args={[0.055, 6.4, 0.08]} />
+          <meshStandardMaterial color="#b7c1c5" metalness={0.86} roughness={0.18} />
+        </mesh>
+      ))}
+      {/* Forecourt reception canopy */}
+      <mesh position={[0, 1.05, 3.35]} castShadow>
+        <boxGeometry args={[4.2, 0.16, 1.25]} />
+        <meshPhysicalMaterial color="#c0d0d3" transparent opacity={0.48} roughness={0.1} metalness={0.2} clearcoat={1} />
+      </mesh>
+
       {/* West Wing */}
       <mesh position={[-2.45, 3.3, 0]} castShadow receiveShadow>
         <boxGeometry args={[3.1, 6.2, 4.4]} />
